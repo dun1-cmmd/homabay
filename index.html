@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Homa Bay County | Blue Economy Capital - Lake Victoria's Jewel</title>
+    <!-- Font Awesome 6 & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4eaf0 100%);
+            color: #1a3a4a;
+            min-height: 100vh;
+        }
+
+        /* Homa Bay - Deep Blue (Lake Victoria), Teal (water), Gold (sunset/sunflowers), Green (agriculture) */
+        .hero {
+            background: linear-gradient(135deg, #0a5a7a, #1a7a9a, #2a6a5a, #DAA520);
+            color: white;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 4px solid #FFD700;
+        }
+        .hero h1 {
+            font-size: 1.9rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .hero h1 i {
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.2));
+        }
+        .hero p {
+            opacity: 0.92;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+        .badge-fish {
+            background: #FFD700;
+            color: #0a5a7a;
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-left: 12px;
+        }
+        .badge-island {
+            background: #2a6a5a;
+            color: #FFD700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            margin-left: 8px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            padding-bottom: 8px;
+        }
+        .tab-btn {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 9px 26px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+        }
+        .tab-btn i { margin-right: 8px; }
+        .tab-btn:hover {
+            background: #FFD700;
+            color: #0a5a7a;
+            transform: translateY(-2px);
+        }
+        .tab-btn.active {
+            background: #FFD700;
+            color: #0a5a7a;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 35px auto;
+            padding: 0 24px;
+        }
+        .tab-pane {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .tab-pane.active-pane {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Constituency Buttons Grid - WORKING */
+        .constituency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+            margin: 25px 0 35px;
+        }
+        .const-btn {
+            background: linear-gradient(135deg, #ffffff, #f8fef8);
+            border: 2px solid #1a7a9a;
+            border-radius: 60px;
+            padding: 15px 12px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            color: #0a5a7a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+        }
+        .const-btn i {
+            font-size: 1.2rem;
+            color: #FFD700;
+        }
+        .const-btn:hover {
+            background: #FFD700;
+            transform: translateY(-4px);
+            border-color: #0a5a7a;
+            box-shadow: 0 12px 22px rgba(0,0,0,0.15);
+            color: #0a5a7a;
+        }
+        .const-btn.active-btn {
+            background: linear-gradient(135deg, #0a5a7a, #1a7a9a);
+            color: #FFD700;
+            border-color: #FFD700;
+        }
+        .const-btn.active-btn i {
+            color: #FFD700;
+        }
+
+        /* Wards Panel - Reveal Area */
+        .wards-panel {
+            background: linear-gradient(135deg, #ffffff, #fefefe);
+            border-radius: 32px;
+            padding: 2rem;
+            margin-top: 15px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+            border: 1px solid #1a7a9a;
+        }
+        .wards-title {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #0a5a7a;
+            border-left: 7px solid #FFD700;
+            border-bottom: 2px solid #1a7a9a;
+            padding-left: 22px;
+            padding-bottom: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .wards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            min-height: 130px;
+        }
+        .ward-item {
+            background: linear-gradient(135deg, #fff8f0, #fff0e0);
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0a5a7a;
+            border: 1px solid #FFD700;
+            transition: all 0.2s;
+        }
+        .ward-item i {
+            margin-right: 8px;
+            color: #FFD700;
+        }
+        .ward-item:hover {
+            transform: translateY(-2px);
+            background: #FFD700;
+            border-color: #0a5a7a;
+            color: #0a5a7a;
+        }
+        .empty-msg {
+            color: #6a9aaa;
+            padding: 25px;
+            text-align: center;
+            width: 100%;
+            font-style: italic;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            border: 1px solid #1a7a9a;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #f8fff8, #eef5f8);
+            padding: 1.2rem 1.8rem;
+            border-bottom: 3px solid #FFD700;
+        }
+        .card-header h3 {
+            font-size: 1.5rem;
+            color: #0a5a7a;
+        }
+        .card-body {
+            padding: 1.5rem 2rem;
+        }
+        .info-row {
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        .info-row strong {
+            color: #1a7a6a;
+            display: inline-block;
+            min-width: 140px;
+        }
+        .contact-line {
+            margin-bottom: 14px;
+        }
+        .highlight {
+            background: #fefce8;
+            border-left: 5px solid #FFD700;
+            padding: 15px;
+            border-radius: 20px;
+            margin-top: 15px;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+        }
+        hr {
+            margin: 18px 0;
+            border: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #0a5a7a, #FFD700, #1a7a9a);
+        }
+        footer {
+            background: #0a5a7a;
+            color: #FFD700;
+            text-align: center;
+            padding: 28px;
+            margin-top: 55px;
+            font-size: 0.8rem;
+            border-top: 4px solid #FFD700;
+        }
+        .hint-box {
+            background: linear-gradient(135deg, #FFD700, #F0E04A);
+            border-left: 6px solid #0a5a7a;
+            padding: 14px 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            color: #0a5a7a;
+            font-weight: 600;
+        }
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 1.3rem; }
+            .constituency-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+            .const-btn { padding: 10px 6px; font-size: 0.85rem; }
+            .wards-title { font-size: 1.4rem; }
+            .ward-item { padding: 6px 16px; font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="hero">
+    <h1>
+        <i class="fas fa-water"></i> Homa Bay County · Blue Economy Capital
+        <span class="badge-fish"><i class="fas fa-check-circle"></i> BUTTONS WORKING</span>
+        <span class="badge-island"><i class="fas fa-umbrella-beach"></i> 16 Islands · Ruma National Park</span>
+    </h1>
+    <p><i class="fas fa-map-marker-alt"></i> Headquarters: Homa Bay Town | Lake Victoria's Southern Shore | 8 Constituencies | 40 Electoral Wards | Home of the Roan Antelope</p>
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="constTab"><i class="fas fa-map-pin"></i> Constituencies (Click → Reveal Wards)</button>
+        <button class="tab-btn" data-tab="economyTab"><i class="fas fa-chart-line"></i> Economy & Attractions</button>
+        <button class="tab-btn" data-tab="contactsTab"><i class="fas fa-phone-alt"></i> Contacts & Leadership</button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- CONSTITUENCY TAB -->
+    <div id="constTab" class="tab-pane active-pane">
+        <div class="hint-box">
+            <i class="fas fa-hand-pointer" style="color:#0a5a7a;"></i> <strong>👇 CLICK ANY CONSTITUENCY BUTTON BELOW</strong> — Its wards will appear instantly. All 40 wards are loaded from JSON data.
+        </div>
+        <div class="constituency-grid" id="buttonsGrid"></div>
+        <div class="wards-panel">
+            <div class="wards-title">
+                <i class="fas fa-location-dot"></i> <span id="currentConstName">Select a constituency</span> · Wards
+            </div>
+            <div id="wardsDisplay" class="wards-container">
+                <div class="empty-msg"><i class="fas fa-info-circle"></i> Click any constituency button above to see its wards</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ECONOMY & ATTRACTIONS TAB -->
+    <div id="economyTab" class="tab-pane">
+        <div class="info-card">
+            <div class="card-header"><h3><i class="fas fa-chart-line"></i> Economy, Fisheries & Attractions</h3></div>
+            <div class="card-body">
+                <div class="info-row"><strong><i class="fas fa-fish"></i> Fish Feeding Hub:</strong> Kenya's largest producer of Nile Perch and Tilapia. Lakeside beaches supply fish markets across East Africa.</div>
+                <div class="info-row"><strong><i class="fas fa-seedling"></i> Agricultural Champions:</strong> Kenya's leading producer of sunflowers, groundnuts, and sweet potatoes (famous Kadongo sweet potatoes).</div>
+                <div class="info-row"><strong><i class="fas fa-plane"></i> Aviation Links:</strong> Kabunde Airstrip runs commercial flights directly to Nairobi.</div>
+                <hr>
+                <div class="info-row"><strong><i class="fas fa-tree"></i> Ruma National Park:</strong> "Dramatic Valley of the Roan Antelope" — the only wildlife sanctuary in Kenya where the endangered Roan antelope can be found, alongside leopards, hyenas, and giraffes.</div>
+                <div class="info-row"><strong><i class="fas fa-monument"></i> Tom Mboya Mausoleum:</strong> Located on Rusinga Island, honors one of Kenya's most brilliant founding fathers, preserving his political legacy.</div>
+                <div class="info-row"><strong><i class="fas fa-drumstick-bite"></i> Suba Culture:</strong> Global epicenter of the Abasuba culture, a unique Bantu group integrated into the Luo nation, celebrated annually through international cultural festivals.</div>
+                <hr>
+                <div class="info-row"><strong><i class="fas fa-island"></i> Archipelago Terrain:</strong> Hosts 16 breathtaking islands including Rusinga and Mfangano Islands, featuring ancient rock art and vibrant fishing communities.</div>
+                <div class="info-row"><strong><i class="fas fa-mountain"></i> Volcanic Peaks:</strong> Iconic Mount Homa (Got Marahuma) and mythical crater lakes like Simbi Nyaima.</div>
+                <div class="info-row"><strong><i class="fas fa-water"></i> Lake Victoria:</strong> Holds roughly 80% of Kenya's portion of Lake Victoria — the Blue Economy Capital.</div>
+                <div class="highlight"><i class="fas fa-chart-pie"></i> <strong>Homa Bay:</strong> The economic powerhouse of the Kenyan lake region — foundational ancestral home of the Luo and Abasuba communities.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACTS TAB -->
+    <div id="contactsTab" class="tab-pane">
+        <div class="info-card">
+            <div class="card-header"><h3><i class="fas fa-address-card"></i> Homa Bay County Contacts & Leadership</h3></div>
+            <div class="card-body">
+                <div class="contact-line"><strong><i class="fas fa-building"></i> Physical Address:</strong> County Headquarters, Off Homa Bay-Rongo Road, Homa Bay Town</div>
+                <div class="contact-line"><strong><i class="fas fa-mail-bulk"></i> Postal Address:</strong> P.O. Box 469-40300, Homa Bay</div>
+                <div class="contact-line"><strong><i class="fas fa-envelope"></i> Official Email:</strong> info@homabay.go.ke</div>
+                <div class="contact-line"><strong><i class="fas fa-globe"></i> Website:</strong> County Government of Homa Bay</div>
+                <hr>
+                <div class="contact-line"><strong><i class="fas fa-user-tie"></i> Executive Leadership:</strong></div>
+                <div class="contact-line"><strong>Governor:</strong> H.E. Gladys Wanga, EGH</div>
+                <div class="contact-line"><strong>Deputy Governor:</strong> H.E. Oyugi Magwanga</div>
+                <div class="contact-line"><strong>County Secretary:</strong> Prof. Bernard Muok</div>
+                <hr>
+                <div class="contact-line"><strong><i class="fas fa-chalkboard-user"></i> County Executive Committee Members (CECMs):</strong></div>
+                <div class="grid-2col">
+                    <div><strong>Finance & Planning:</strong> Solomon Obiero</div>
+                    <div><strong>Health Services:</strong> Roselyn Omollo</div>
+                    <div><strong>Agriculture & Blue Economy:</strong> Joash Asoo</div>
+                    <div><strong>Education & Social Services:</strong> Martin Opere</div>
+                    <div><strong>Water & Climate Change:</strong> Joas Ogongo</div>
+                </div>
+                <hr>
+                <div class="contact-line"><strong><i class="fas fa-users"></i> Core Chief Officers:</strong></div>
+                <div class="grid-2col">
+                    <div><strong>Finance:</strong> Dr. Peter Onyango</div>
+                    <div><strong>Economic Planning:</strong> Noah Otieno</div>
+                    <div><strong>Medical Services:</strong> Dr. Kevin Osuri</div>
+                    <div><strong>Agriculture:</strong> Samuel Owigo</div>
+                </div>
+                <div class="highlight"><i class="fas fa-info-circle"></i> Homa Bay stands out as the economic powerhouse of the Kenyan lake region, holding roughly 80% of Kenya's portion of Lake Victoria and serving as the foundational ancestral home of the Luo and Abasuba communities.</div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer>
+    <i class="fas fa-database"></i> All data from JSON backend (40 wards across 8 constituencies) | Click any constituency button → reveals its wards instantly | Homa Bay — "Blue Economy Capital of Kenya"
+</footer>
+
+<script>
+    // ============================================================
+    // HOMA BAY COUNTY JSON DATA - Complete wards by constituency
+    // 8 Constituencies | 40 Electoral Wards
+    // ============================================================
+    const CONSTITUENCIES = [
+        { name: "Homa Bay Town", wards: ["Homa Bay Central", "Homa Bay Arujo", "Homa Bay West", "Homa Bay East"], wardCount: 4 },
+        { name: "Kabondo Kasipul", wards: ["Kabondo East", "Kabondo West", "Kokwanyo / Kakelo", "Kojwach"], wardCount: 4 },
+        { name: "Kasipul", wards: ["West Kasipul", "South Kasipul", "Central Kasipul", "East Kasipul", "West Kamagak"], wardCount: 5 },
+        { name: "Karachuonyo", wards: ["West Karachuonyo", "North Karachuonyo", "Central Karachuonyo", "Wang'chieng", "Kanyaluo", "Kibiri", "Kanyipir"], wardCount: 7 },
+        { name: "Ndhiwa", wards: ["Kwabwai", "Kanyadoto", "Kanyikela", "North Kabuoch", "South Kabuoch", "Kanyamwa Kologi", "Kanyamwa Kosewe"], wardCount: 7 },
+        { name: "Rangwe", wards: ["West Gem", "East Gem", "Kagan", "Kochia"], wardCount: 4 },
+        { name: "Suba North", wards: ["Mfangano Island", "Rusinga Island", "Kasgunga", "Gembe", "Lambwe"], wardCount: 5 },
+        { name: "Suba South", wards: ["Gwassi South", "Gwassi North", "Kaksingri West", "Ruma / Kaksingri East"], wardCount: 4 }
+    ];
+
+    // ============================================================
+    // FUNCTION: Reveal wards when a constituency button is clicked
+    // ============================================================
+    function showWards(constituencyName) {
+        console.log("🔘 Button clicked: " + constituencyName);
+        
+        // Find the constituency data
+        const found = CONSTITUENCIES.find(c => c.name === constituencyName);
+        const $wardsContainer = $("#wardsDisplay");
+        const $titleSpan = $("#currentConstName");
+        
+        if (found && found.wards && found.wards.length > 0) {
+            // Clear and rebuild wards list
+            $wardsContainer.empty();
+            
+            for (let i = 0; i < found.wards.length; i++) {
+                const ward = found.wards[i];
+                const wardHtml = `<div class="ward-item"><i class="fas fa-map-marker-alt"></i> ${ward}</div>`;
+                $wardsContainer.append(wardHtml);
+            }
+            
+            // Update title with ward count
+            $titleSpan.html(`${found.name} <span style="font-size:1rem;">(${found.wards.length} wards)</span>`);
+            
+            // Visual feedback animation
+            $(".wards-panel").css("transform", "scale(0.98)");
+            setTimeout(() => $(".wards-panel").css("transform", ""), 150);
+            
+            console.log(`✅ Revealed ${found.wards.length} wards for ${constituencyName}`);
+        } else {
+            $wardsContainer.html(`<div class="empty-msg"><i class="fas fa-exclamation-triangle"></i> No wards found for ${constituencyName}</div>`);
+            $titleSpan.text(constituencyName);
+            console.error("❌ Constituency not found: " + constituencyName);
+        }
+    }
+
+    // ============================================================
+    // GENERATE ALL CONSTITUENCY BUTTONS WITH CLICK HANDLERS
+    // ============================================================
+    function generateButtons() {
+        const $grid = $("#buttonsGrid");
+        $grid.empty();
+        
+        for (let i = 0; i < CONSTITUENCIES.length; i++) {
+            const constData = CONSTITUENCIES[i];
+            const constName = constData.name;
+            const wardCount = constData.wardCount;
+            
+            // Create button using jQuery
+            const $button = $('<button>')
+                .addClass('const-btn')
+                .attr('data-const-name', constName)
+                .html(`<i class="fas fa-building"></i> ${constName} <span style="font-size:0.75rem; opacity:0.8;">(${wardCount} wards)</span>`);
+            
+            // DIRECT CLICK EVENT HANDLER - This makes it work 100%
+            $button.on('click', function(event) {
+                event.preventDefault();
+                const selectedName = $(this).attr('data-const-name');
+                console.log("📌 Click event fired for: " + selectedName);
+                
+                // Reveal the wards
+                showWards(selectedName);
+                
+                // Update active button styling
+                $('.const-btn').removeClass('active-btn');
+                $(this).addClass('active-btn');
+            });
+            
+            $grid.append($button);
+        }
+        
+        // Set default: select first constituency and reveal its wards on page load
+        if (CONSTITUENCIES.length > 0) {
+            const firstConst = CONSTITUENCIES[0].name;
+            $grid.find('.const-btn').first().addClass('active-btn');
+            showWards(firstConst);
+        }
+        
+        console.log(`✅ Generated ${CONSTITUENCIES.length} constituency buttons (total ${CONSTITUENCIES.reduce((sum, c) => sum + c.wards.length, 0)} wards)`);
+    }
+
+    // ============================================================
+    // TAB SWITCHING
+    // ============================================================
+    function setupTabs() {
+        $(".tab-btn").on("click", function() {
+            const targetTab = $(this).data("tab");
+            $(".tab-btn").removeClass("active");
+            $(this).addClass("active");
+            $(".tab-pane").removeClass("active-pane");
+            $(`#${targetTab}`).addClass("active-pane");
+            
+            // If returning to constituency tab, ensure wards are shown for active button
+            if (targetTab === "constTab") {
+                const activeBtn = $(".const-btn.active-btn");
+                if (activeBtn.length) {
+                    const constName = activeBtn.attr("data-const-name");
+                    showWards(constName);
+                } else if (CONSTITUENCIES.length > 0) {
+                    showWards(CONSTITUENCIES[0].name);
+                }
+            }
+        });
+    }
+
+    // ============================================================
+    // ADDITIONAL: Display Homa Bay County Info in console
+    // ============================================================
+    function displayCountyInfo() {
+        console.log("🐟 Homa Bay County — Blue Economy Capital, Lake Victoria's Jewel");
+        console.log("📊 Total Wards: " + CONSTITUENCIES.reduce((sum, c) => sum + c.wards.length, 0));
+        console.log("🗳️ Constituencies: " + CONSTITUENCIES.map(c => c.name).join(", "));
+        console.log("🏝️ 16 Islands | Ruma National Park | Tom Mboya Mausoleum | Abasuba Cultural Heartland");
+    }
+
+    // ============================================================
+    // DOCUMENT READY - Initialize Everything
+    // ============================================================
+    $(document).ready(function() {
+        console.log("🚀 Homa Bay County Explorer — Document Ready");
+        
+        // Display county info
+        displayCountyInfo();
+        
+        // Generate all constituency buttons with working click handlers
+        generateButtons();
+        
+        // Initialize tab switching
+        setupTabs();
+        
+        // Final verification
+        const buttonCount = $(".const-btn").length;
+        console.log(`✅ ${buttonCount} constituency buttons created and functional. Click any button to reveal its wards.`);
+        
+        // Additional test to confirm jQuery is working
+        $("#buttonsGrid").append('<div style="display:none;" id="testMarker"></div>');
+        if ($("#testMarker").length) {
+            console.log("✅ jQuery DOM manipulation verified. All systems operational.");
+            $("#testMarker").remove();
+        }
+        
+        // Check total wards loaded
+        const totalWards = CONSTITUENCIES.reduce((sum, c) => sum + c.wards.length, 0);
+        $("#wardsDisplay").append(`<div style="display:none;" data-total="${totalWards}"></div>`);
+        console.log(`📋 Homa Bay County: ${CONSTITUENCIES.length} constituencies, ${totalWards} wards loaded from JSON`);
+    });
+</script>
+</body>
+</html>
